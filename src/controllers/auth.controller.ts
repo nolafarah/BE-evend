@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import * as Yup from "yup";
+import UserModel from "../models/user.model";
 
 //Deklarasi struktur data yang akan diterima dari request body
 type Register = {
@@ -37,13 +38,17 @@ export default {
         password,
         confirmPassword,
       });
+
+      const result = await UserModel.create({
+        fullname,
+        username,
+        email,
+        password,
+      });
+
       res.status(200).json({
         message: "Registration Success!",
-        data: {
-          fullname,
-          username,
-          email,
-        },
+        data: result,
       });
     } catch (error) {
       const err = error as unknown as Error;
