@@ -62,6 +62,13 @@ UserSchema.pre("save", function (next) {
   next();
 });
 
+UserSchema.methods.toJSON = function () {
+  const user = this.toObject();
+  delete user.password;
+
+  return user;
+};
+
 //Jadi Schema ini yang menjadi struktur datanya yang nanti akan disimpan ke Mongodb, variabel UserModel ini akan menjadi jembatan dari controller untuk menyimpan data User ke database. Dari UserModel ini mengeluarkan beberapa function yang bisa digunakan untuk mengelola data user
 const UserModel = mongoose.model("User", UserSchema);
 
