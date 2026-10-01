@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import * as Yup from "yup";
 import UserModel from "../models/user.model";
 import { encrypt } from "../utils/encryption";
+import { generateToken } from "../utils/jwt";
 
 //Deklarasi struktur data yang akan diterima dari request body
 type Register = {
@@ -97,9 +98,14 @@ export default {
         });
       }
 
+      const token = generateToken({
+        id: userByIdentifier._id,
+        role: userByIdentifier.role,
+      });
+
       res.status(200).json({
         message: "Login Success!",
-        data: userByIdentifier,
+        data: token,
       });
     } catch (error) {
       const err = error as unknown as Error;
