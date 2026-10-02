@@ -3,6 +3,7 @@ import * as Yup from "yup";
 import UserModel from "../models/user.model";
 import { encrypt } from "../utils/encryption";
 import { generateToken } from "../utils/jwt";
+import { UserRequest } from "../middlewares/auth.middleware";
 
 //Deklarasi struktur data yang akan diterima dari request body
 type Register = {
@@ -107,6 +108,24 @@ export default {
         message: "Login Success!",
         data: token,
       });
+    } catch (error) {
+      const err = error as unknown as Error;
+      res.status(400).json({
+        message: err.message,
+        data: null,
+      });
+    }
+  },
+
+  async me(req: UserRequest, res: Response) {
+    try {
+      const user = req.user;
+      const result = await UserModel.findById(user?.id);
+
+      res.status(200).json({
+        message: "Success get user profile!",
+        data: result,
+      })
     } catch (error) {
       const err = error as unknown as Error;
       res.status(400).json({
