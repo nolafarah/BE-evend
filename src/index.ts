@@ -11,6 +11,13 @@ async function init() {
     const app = express();
     const PORT = 3000;
 
+    app.get("/", (req, res) => {
+      res.status(200).json({
+        message: "Server is running",
+        data: null,
+      });
+    });
+
     //Middleware: untuk parsing request body menjadi json
     //Setiap ada request yang menggunakan data json, bisa diterima dan dibaca dari variabel req.body
     app.use(bodyParser.json());
