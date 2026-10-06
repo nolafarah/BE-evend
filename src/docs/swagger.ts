@@ -23,10 +23,12 @@ const doc = {
                 scheme: "bearer",
             },
         },
-        LoginRequest: {
-            identifier: "Luffy",
-            password: "mugiwara",
-        },
+        schemas: {
+            LoginRequest: {
+                identifier: "luffy",
+                password: "mugiwara",
+            },
+        }
     },
 };
 

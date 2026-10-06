@@ -70,18 +70,16 @@
           }
         },
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "identifier": {
-                    "example": "any"
-                  },
-                  "password": {
-                    "example": "any"
-                  }
-                }
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "application/xml": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
               }
             }
           }
@@ -101,7 +99,12 @@
           "403": {
             "description": "Forbidden"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     }
   },
@@ -112,9 +115,23 @@
         "scheme": "bearer"
       }
     },
-    "LoginRequest": {
-      "identifier": "Luffy",
-      "password": "mugiwara"
+    "schemas": {
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "example": "luffy"
+          },
+          "password": {
+            "type": "string",
+            "example": "mugiwara"
+          }
+        },
+        "xml": {
+          "name": "LoginRequest"
+        }
+      }
     }
   }
 }
