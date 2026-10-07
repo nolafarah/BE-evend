@@ -12,7 +12,7 @@ const doc = {
             description: "Local Server",
         },
         {
-            url: "be-evend.vercel.app/api",
+            url: "https://be-evend.vercel.app/api",
             description: "Deploy Server",
         },
     ],
